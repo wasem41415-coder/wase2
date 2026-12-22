@@ -36,17 +36,40 @@ jobs:
       - name: Generate Gradle wrapper (if missing)
         run: |
           if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
-            gradle wrapper --gradle-version 8.9
+            set +e
+            gradle wrapper --gradle-version 8.9 > /tmp/wrapper.log 2>&1
+            EXIT=$?
+            tail -60 /tmp/wrapper.log
+            if [ $EXIT -ne 0 ]; then
+              grep -E "FAILURE:|error:|e: |What went wrong|Caused by" /tmp/wrapper.log | head -20 | sed 's/::/%3A%3A/g' | sed 's/^/::error::wrapper: /g'
+              exit $EXIT
+            fi
           fi
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew || true
 
       - name: Run checks (lint + unit tests)
-        run: gradle :app:lintDebug :app:testDebugUnitTest --no-daemon || true
+        run: |
+          set +e
+          gradle :app:lintDebug :app:testDebugUnitTest --no-daemon > /tmp/checks.log 2>&1
+          EXIT=$?
+          tail -60 /tmp/checks.log
+          if [ $EXIT -ne 0 ]; then
+            grep -E "FAILURE:|error:|e: " /tmp/checks.log | head -20 | sed 's/::/%3A%3A/g' | sed 's/^/::warning::checks: /g'
+          fi
+          exit 0
 
       - name: Build Debug APK
-        run: gradle :app:assembleDebug --no-daemon
+        run: |
+          set +e
+          gradle :app:assembleDebug --no-daemon > /tmp/debug.log 2>&1
+          EXIT=$?
+          tail -80 /tmp/debug.log
+          if [ $EXIT -ne 0 ]; then
+            grep -E "FAILURE:|error:|e: |Caused by" /tmp/debug.log | head -30 | sed 's/::/%3A%3A/g' | sed 's/^/::error::build: /g'
+            exit $EXIT
+          fi
 
       - name: Decode release keystore (if provided)
         env:
@@ -67,7 +90,15 @@ jobs:
           fi
 
       - name: Build Release APK
-        run: gradle :app:assembleRelease --no-daemon
+        run: |
+          set +e
+          gradle :app:assembleRelease --no-daemon > /tmp/release.log 2>&1
+          EXIT=$?
+          tail -80 /tmp/release.log
+          if [ $EXIT -ne 0 ]; then
+            grep -E "FAILURE:|error:|e: |Caused by" /tmp/release.log | head -30 | sed 's/::/%3A%3A/g' | sed 's/^/::error::release: /g'
+            exit $EXIT
+          fi
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v7

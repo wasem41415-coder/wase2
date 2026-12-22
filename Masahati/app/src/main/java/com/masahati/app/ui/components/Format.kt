@@ -67,34 +67,38 @@ fun parseFormatted(content: String, highlightColor: Color): AnnotatedString {
                 content.startsWith("**", i) -> {
                     val end = content.indexOf("**", i + 2)
                     if (end > i + 2) {
+                        val start = length
                         append(content.substring(i + 2, end))
-                        addStyle(SpanStyle(fontWeight = FontWeight.Bold), i + 2, end)
+                        addStyle(SpanStyle(fontWeight = FontWeight.Bold), start, length)
                         i = end + 2
                     } else { append(content[i]); i++ }
                 }
                 content.startsWith("__", i) -> {
                     val end = content.indexOf("__", i + 2)
                     if (end > i + 2) {
+                        val start = length
                         append(content.substring(i + 2, end))
-                        addStyle(SpanStyle(textDecoration = TextDecoration.Underline), i + 2, end)
+                        addStyle(SpanStyle(textDecoration = TextDecoration.Underline), start, length)
                         i = end + 2
                     } else { append(content[i]); i++ }
                 }
                 content.startsWith("~~", i) -> {
                     val end = content.indexOf("~~", i + 2)
                     if (end > i + 2) {
+                        val start = length
                         append(content.substring(i + 2, end))
-                        addStyle(SpanStyle(textDecoration = TextDecoration.LineThrough), i + 2, end)
+                        addStyle(SpanStyle(textDecoration = TextDecoration.LineThrough), start, length)
                         i = end + 2
                     } else { append(content[i]); i++ }
                 }
                 content.startsWith("==", i) -> {
                     val end = content.indexOf("==", i + 2)
                     if (end > i + 2) {
+                        val start = length
                         append(content.substring(i + 2, end))
                         addStyle(
                             SpanStyle(background = highlightColor.copy(alpha = 0.35f)),
-                            i + 2, end
+                            start, length
                         )
                         i = end + 2
                     } else { append(content[i]); i++ }
@@ -116,8 +120,9 @@ fun parseFormatted(content: String, highlightColor: Color): AnnotatedString {
                 content[i] == '*' -> {
                     val end = content.indexOf('*', i + 1)
                     if (end > i + 1) {
+                        val start = length
                         append(content.substring(i + 1, end))
-                        addStyle(SpanStyle(fontStyle = FontStyle.Italic), i + 1, end)
+                        addStyle(SpanStyle(fontStyle = FontStyle.Italic), start, length)
                         i = end + 1
                     } else { append(content[i]); i++ }
                 }

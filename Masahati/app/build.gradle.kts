@@ -1,6 +1,3 @@
-import java.util.Properties
-import java.io.FileInputStream
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -30,13 +27,13 @@ android {
         create("release") {
             val ksPath = System.getenv("KEYSTORE_PATH") ?: System.getenv("ANDROID_KEYSTORE_PATH")
             val ksPass = System.getenv("KEYSTORE_PASSWORD") ?: System.getenv("ANDROID_KEYSTORE_PASSWORD")
-            val keyAlias = System.getenv("KEY_ALIAS") ?: System.getenv("ANDROID_KEY_ALIAS")
-            val keyPass = System.getenv("KEY_PASSWORD") ?: System.getenv("ANDROID_KEY_PASSWORD")
-            if (!ksPath.isNullOrBlank() && File(ksPath).exists()) {
-                storeFile = File(ksPath)
+            val ksAlias = System.getenv("KEY_ALIAS") ?: System.getenv("ANDROID_KEY_ALIAS")
+            val ksKeyPass = System.getenv("KEY_PASSWORD") ?: System.getenv("ANDROID_KEY_PASSWORD")
+            if (!ksPath.isNullOrBlank() && java.io.File(ksPath).exists()) {
+                storeFile = java.io.File(ksPath)
                 storePassword = ksPass
-                keyAlias = keyAlias
-                keyPassword = keyPass
+                keyAlias = ksAlias
+                keyPassword = ksKeyPass
             } else {
                 // Fall back to debug signing so CI always produces an installable APK.
                 initWith(getByName("debug"))
@@ -104,6 +101,10 @@ dependencies {
 
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+
+    // Kotlinx Serialization (typed navigation routes)
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
