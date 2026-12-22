@@ -220,6 +220,21 @@ class BackupManager(
             val o = recArr.getJSONObject(i)
             db.recentDao().upsert(RecentEntity(o.optString("noteId"), o.optLong("at")))
         }
+
+        // Re-arm future reminders so restored notifications actually fire.
+        val now = System.currentTimeMillis()
+        for (i in 0 until notesArr.length()) {
+            val o = notesArr.getJSONObject(i)
+            if (o.optBoolean("reminderOn") && !o.isNull("reminderAt")) {
+                val at = o.optLong("reminderAt")
+                if (at > now) {
+                    com.masahati.app.workers.ReminderScheduler.schedule(
+                        context, o.optString("id"), at,
+                        "تذكير: ${o.optString("title")}", "حان وقت مراجعة «${o.optString("title")}»"
+                    )
+                }
+            }
+        }
         notesArr.length()
     }
 }

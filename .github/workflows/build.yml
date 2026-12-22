@@ -52,16 +52,16 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew || true
 
-      - name: Run checks (lint + unit tests)
+      - name: Run mandatory checks (lint + unit tests)
         run: |
           set +e
           gradle :app:lintDebug :app:testDebugUnitTest --no-daemon > /tmp/checks.log 2>&1
           EXIT=$?
           tail -60 /tmp/checks.log
           if [ $EXIT -ne 0 ]; then
-            grep -E "FAILURE:|error:|e: " /tmp/checks.log | head -20 | sed 's/::/%3A%3A/g' | sed 's/^/::warning::checks: /g'
+            grep -E "FAILURE:|error:|e: " /tmp/checks.log | head -20 | sed 's/::/%3A%3A/g' | sed 's/^/::error::checks: /g'
+            exit $EXIT
           fi
-          exit 0
 
       - name: Build Debug APK
         run: |
