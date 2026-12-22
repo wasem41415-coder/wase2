@@ -2,6 +2,7 @@ package com.masahati.app.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -208,18 +209,14 @@ private fun FolderDialog(
                 Spacer(Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FOLDER_COLORS.forEach { col ->
-                        androidx.compose.foundation.clickable(
-                            onClick = { color = col },
-                            modifier = Modifier.size(30.dp)
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(30.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(col))
-                                    .border(if (color == col) 2.dp else 0.dp, c.text, CircleShape)
-                            )
-                        }
+                        Box(
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clip(CircleShape)
+                                .clickable { color = col }
+                                .background(Color(col))
+                                .border(if (color == col) 2.dp else 0.dp, c.text, CircleShape)
+                        )
                     }
                 }
             }

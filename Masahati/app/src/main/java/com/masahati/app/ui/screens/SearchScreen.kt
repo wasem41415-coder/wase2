@@ -46,6 +46,7 @@ import com.masahati.app.ui.theme.MasahatiTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 data class SearchUiState(
@@ -68,11 +69,8 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
                 container.taxonomy.observeCategories(),
                 container.taxonomy.observeTags()
             ) { q, folders, cats, tags ->
-                val results = if (q.isBlank()) emptyList()
-                else container.notes.search(q).let { flow ->
-                    // Collect first emission (search is a Flow query).
-                    kotlinx.coroutines.flow.first(flow)
-                }
+                val results: List<NoteEntity> = if (q.isBlank()) emptyList()
+                else container.notes.search(q).first()
                 SearchUiState(results, folders, cats.map { it.name }, tags.map { it.name })
             }.collect { _state.value = it }
         }

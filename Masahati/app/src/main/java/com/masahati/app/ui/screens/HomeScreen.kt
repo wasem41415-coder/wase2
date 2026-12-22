@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -47,6 +48,7 @@ import com.masahati.app.ui.components.HeroCard
 import com.masahati.app.ui.components.MasahatiCard
 import com.masahati.app.ui.components.NoteCard
 import com.masahati.app.ui.components.SectionTitle
+import com.masahati.app.ui.components.appViewModel
 import com.masahati.app.ui.components.smallShape
 import com.masahati.app.ui.theme.MasahatiTheme
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -159,7 +161,7 @@ fun HomeScreen(
     onRandom: (String) -> Unit,
     onRecentAll: () -> Unit
 ) {
-    val vm: HomeViewModel = viewModel { HomeViewModel(container) }
+    val vm: HomeViewModel = appViewModel { HomeViewModel(container) }
     val state by vm.state.collectAsState()
     val c = MasahatiTheme.colors
     var sortOpen by remember { mutableStateOf(false) }
@@ -261,7 +263,7 @@ fun HomeScreen(
             }
         } else {
             // Grouped view (categories/tags loaded lazily via taxonomy flows inside groupNotes callers).
-            val groups = remember(sorted, state.prefs.group, state.folders) {
+            val groups = run {
                 // Categories/tags for grouping are read from notes themselves to avoid extra flows here.
                 val cats = sorted.map { it.category }.filter { it.isNotBlank() }.distinct()
                 val tags = sorted.flatMap { it.tags }.distinct()

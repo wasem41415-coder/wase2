@@ -37,6 +37,7 @@ import com.masahati.app.ui.theme.MasahatiTheme
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
+@Composable
 private fun noteCardFor(
     note: NoteEntity,
     folderName: String?,
