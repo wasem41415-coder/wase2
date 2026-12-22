@@ -63,11 +63,18 @@ jobs:
       - name: Build Debug APK
         run: |
           set +e
+          gradle :app:compileDebugKotlin --no-daemon > /tmp/kotlin.log 2>&1
+          EXIT=$?
+          tail -80 /tmp/kotlin.log
+          if [ $EXIT -ne 0 ]; then
+            grep -E "FAILURE:|error:|e: |Caused by" /tmp/kotlin.log | head -10 | sed 's/::/%3A%3A/g' | sed 's/^/::error::kotlinc: /g'
+            exit $EXIT
+          fi
           gradle :app:assembleDebug --no-daemon > /tmp/debug.log 2>&1
           EXIT=$?
           tail -80 /tmp/debug.log
           if [ $EXIT -ne 0 ]; then
-            grep -E "FAILURE:|error:|e: |Caused by" /tmp/debug.log | head -30 | sed 's/::/%3A%3A/g' | sed 's/^/::error::build: /g'
+            grep -E "FAILURE:|error:|e: |Caused by" /tmp/debug.log | head -10 | sed 's/::/%3A%3A/g' | sed 's/^/::error::build: /g'
             exit $EXIT
           fi
 

@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -40,7 +42,10 @@ import com.masahati.app.data.local.NoteEntity
 import com.masahati.app.ui.theme.MasahatiTheme
 import com.masahati.app.ui.theme.statusColor
 
+@Composable
 fun cardShape(): RoundedCornerShape = RoundedCornerShape(MasahatiTheme.colors.corner.dp)
+
+@Composable
 fun smallShape(): RoundedCornerShape = RoundedCornerShape(MasahatiTheme.colors.cornerSm.dp)
 
 @Composable
@@ -215,7 +220,7 @@ fun NoteCard(
                 if (onMenu != null) {
                     IconButton(onClick = onMenu, modifier = Modifier.size(34.dp)) {
                         Icon(
-                            androidx.compose.material.icons.Icons.Filled.MoreVert,
+                            Icons.Filled.MoreVert,
                             "خيارات", tint = c.muted, modifier = Modifier.size(20.dp)
                         )
                     }

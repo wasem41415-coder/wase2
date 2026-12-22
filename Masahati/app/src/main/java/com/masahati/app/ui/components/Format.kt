@@ -1,11 +1,11 @@
 package com.masahati.app.ui.components
 
-import androidx.compose.text.AnnotatedString
-import androidx.compose.text.SpanStyle
-import androidx.compose.text.buildAnnotatedString
-import androidx.compose.text.font.FontStyle
-import androidx.compose.text.font.FontWeight
-import androidx.compose.text.style.TextDecoration
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.graphics.Color
 import com.masahati.app.ui.theme.MasahatiTheme
 import java.text.SimpleDateFormat
