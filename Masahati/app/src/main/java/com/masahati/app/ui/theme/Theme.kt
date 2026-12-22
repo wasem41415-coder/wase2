@@ -138,5 +138,3 @@ fun statusColor(status: String): Color {
         else -> c.muted
     }
 }
-
-fun systemDark(): Boolean = isSystemInDarkTheme()

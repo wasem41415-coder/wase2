@@ -200,6 +200,8 @@ private fun StatusDonut(notes: List<NoteEntity>) {
     val c = MasahatiTheme.colors
     val counts = NoteStatus.ALL.map { s -> s to notes.count { it.status == s } }
     val total = notes.size.coerceAtLeast(1)
+    // Precompute colors in composable context (Canvas draw lambda is not @Composable).
+    val sliceColors = counts.map { (s, _) -> statusColor(s) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(modifier = Modifier.size(120.dp), contentAlignment = Alignment.Center) {
             Canvas(modifier = Modifier.size(120.dp)) {
@@ -207,11 +209,11 @@ private fun StatusDonut(notes: List<NoteEntity>) {
                 if (notes.isEmpty()) {
                     drawArc(c.surface3, start, 360f, false, style = Stroke(18f, cap = StrokeCap.Round))
                 } else {
-                    counts.forEach { (s, n) ->
+                    counts.forEachIndexed { idx, (_, n) ->
                         if (n > 0) {
                             val sweep = (n.toFloat() / total) * 360f
                             drawArc(
-                                color = statusColorFor(s),
+                                color = sliceColors[idx],
                                 startAngle = start,
                                 sweepAngle = sweep - 2f,
                                 useCenter = false,
@@ -229,13 +231,13 @@ private fun StatusDonut(notes: List<NoteEntity>) {
         }
         Spacer(Modifier.width(16.dp))
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            counts.forEach { (s, n) ->
+            counts.forEachIndexed { idx, (s, n) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
                             .size(10.dp)
                             .clip(CircleShape)
-                            .background(statusColorFor(s))
+                            .background(sliceColors[idx])
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(s, color = c.text, fontSize = 13.sp, modifier = Modifier.weight(1f))
@@ -245,9 +247,6 @@ private fun StatusDonut(notes: List<NoteEntity>) {
         }
     }
 }
-
-@Composable
-private fun statusColorFor(status: String): Color = statusColor(status)
 
 @Composable
 private fun CategoryBars(notes: List<NoteEntity>) {
@@ -295,7 +294,7 @@ private fun WeekBars(allNotes: List<NoteEntity>) {
         val fmt = SimpleDateFormat("yyyy-MM-dd", Locale("ar"))
         val weekday = SimpleDateFormat("EEE", Locale("ar"))
         (6 downTo 0).map { offset ->
-            cal.time = System.currentTimeMillis()
+            cal.timeInMillis = System.currentTimeMillis()
             cal.add(Calendar.DAY_OF_YEAR, -offset)
             val key = fmt.format(cal.time)
             val label = weekday.format(cal.time)
