@@ -373,15 +373,14 @@ fun EditorScreen(
                                         .clip(smallShape())
                                         .background(if (selected) c.primary else c.surface2)
                                         .border(1.dp, if (selected) c.primary else c.line, smallShape())
+                                        .clickable(onClick = { status = s })
                                         .padding(horizontal = 12.dp, vertical = 8.dp)
                                 ) {
-                                    androidx.compose.foundation.clickable(onClick = { status = s }) {
-                                        Text(
-                                            s,
-                                            color = if (selected) c.onPrimary else c.muted,
-                                            fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold
-                                        )
-                                    }
+                                    Text(
+                                        s,
+                                        color = if (selected) c.onPrimary else c.muted,
+                                        fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold
+                                    )
                                 }
                             }
                         }
@@ -735,11 +734,10 @@ fun EditorScreen(
                                     .clip(smallShape())
                                     .background(if (selected) c.primary else c.surface2)
                                     .border(1.dp, if (selected) c.primary else c.line, smallShape())
+                                    .clickable(onClick = { aiLength = len })
                                     .padding(horizontal = 12.dp, vertical = 8.dp)
                             ) {
-                                androidx.compose.foundation.clickable(onClick = { aiLength = len }) {
-                                    Text(label, color = if (selected) c.onPrimary else c.muted, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
-                                }
+                                Text(label, color = if (selected) c.onPrimary else c.muted, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -902,11 +900,10 @@ private fun FmtButton(
             .clip(smallShape())
             .background(c.surface2)
             .border(1.dp, c.line, smallShape())
+            .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 8.dp)
     ) {
-        androidx.compose.foundation.clickable(onClick = onClick) {
-            Text(label, color = c.text, fontSize = 14.sp, fontWeight = weight, fontStyle = style, textDecoration = decoration)
-        }
+        Text(label, color = c.text, fontSize = 14.sp, fontWeight = weight, fontStyle = style, textDecoration = decoration)
     }
 }
 

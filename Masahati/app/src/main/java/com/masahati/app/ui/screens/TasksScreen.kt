@@ -2,6 +2,7 @@ package com.masahati.app.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -130,16 +131,15 @@ fun TasksScreen(container: AppContainer, onOpenNote: (String) -> Unit) {
                             .clip(smallShape())
                             .background(if (selected) c.primary else c.surface2)
                             .border(1.dp, if (selected) c.primary else c.line, smallShape())
+                            .clickable(onClick = { filter = key })
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                     ) {
-                        androidx.compose.foundation.clickable(onClick = { filter = key }) {
-                            Text(
-                                label,
-                                color = if (selected) c.onPrimary else c.muted,
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
+                        Text(
+                            label,
+                            color = if (selected) c.onPrimary else c.muted,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
                     }
                 }
             }
