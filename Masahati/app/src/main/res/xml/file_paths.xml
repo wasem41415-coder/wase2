@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Internal attachments shared via FileProvider (open / share). -->
+    <files-path name="attachments" path="attachments/" />
+    <cache-path name="cache" path="." />
+</paths>

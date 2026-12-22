@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="masahati.db" />
+    <include domain="file" path="datastore/masahati_prefs.preferences_pb" />
+    <include domain="file" path="attachments/" />
+</full-backup-content>
