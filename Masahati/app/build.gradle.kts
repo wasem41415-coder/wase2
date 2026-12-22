@@ -1,3 +1,5 @@
+import java.io.File
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -29,8 +31,8 @@ android {
             val ksPass = System.getenv("KEYSTORE_PASSWORD") ?: System.getenv("ANDROID_KEYSTORE_PASSWORD")
             val ksAlias = System.getenv("KEY_ALIAS") ?: System.getenv("ANDROID_KEY_ALIAS")
             val ksKeyPass = System.getenv("KEY_PASSWORD") ?: System.getenv("ANDROID_KEY_PASSWORD")
-            if (!ksPath.isNullOrBlank() && java.io.File(ksPath).exists()) {
-                storeFile = java.io.File(ksPath)
+            if (!ksPath.isNullOrBlank() && File(ksPath).exists()) {
+                storeFile = File(ksPath)
                 storePassword = ksPass
                 keyAlias = ksAlias
                 keyPassword = ksKeyPass
